@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Softenant Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20260211-1" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1 class="brand">SOFTENANT DASHBOARD</h1>
+      <nav>
+        <ul class="menu">
+          <li><a href="#" class="menu-link active" data-view="welcome">Dashboard</a></li>
+          <li><a href="#" class="menu-link" data-view="add-student">Student</a></li>
+          <li><a href="#" class="menu-link" data-view="find-student">Trainer</a></li>
+          <li><a href="#" class="menu-link" data-view="non-teaching">Non-Teaching</a></li>
+          <li><a href="#" class="menu-link" data-view="fees">Fees</a></li>
+          <li><a href="#" class="menu-link" data-view="certificate">Certification</a></li>
+          <li><a href="#" class="menu-link" data-view="balance-fees">Others</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <section class="view active" id="welcome">
+        <h2>Dashboard</h2>
+        <form id="dashboard-filters" class="dashboard-filters">
+          <div class="compact-filter-grid dashboard-filter-grid">
+            <select id="dashboard-filter-course" aria-label="Filter by course">
+              <option value="">Course</option>
+            </select>
+            <select id="dashboard-filter-month" aria-label="Filter by joining month">
+              <option value="">Month</option>
+              <option value="1">Jan</option>
+              <option value="2">Feb</option>
+              <option value="3">Mar</option>
+              <option value="4">Apr</option>
+              <option value="5">May</option>
+              <option value="6">Jun</option>
+              <option value="7">Jul</option>
+              <option value="8">Aug</option>
+              <option value="9">Sep</option>
+              <option value="10">Oct</option>
+              <option value="11">Nov</option>
+              <option value="12">Dec</option>
+            </select>
+            <select id="dashboard-filter-term" aria-label="Filter by term">
+              <option value="">Term</option>
+              <option value="1">Term 1</option>
+              <option value="2">Term 2</option>
+              <option value="3">Term 3</option>
+              <option value="4">Term 4</option>
+            </select>
+            <select id="dashboard-filter-year" aria-label="Filter by joining year">
+              <option value="">Year</option>
+            </select>
+          </div>
+          <div class="form-actions compact-actions">
+            <button id="dashboard-search-btn" type="submit">Search</button>
+            <button id="dashboard-reset-btn" type="button" class="secondary-btn">Reset</button>
+          </div>
+        </form>
+        <p id="dashboard-status" class="dashboard-status">Showing dashboard summary for all students.</p>
+        <div class="dashboard-metrics">
+          <article class="dashboard-metric-card">
+            <p class="dashboard-metric-label">Total Students</p>
+            <p id="dashboard-total-students" class="dashboard-metric-value">0</p>
+          </article>
+          <article class="dashboard-metric-card">
+            <p class="dashboard-metric-label">Total Fees Paid</p>
+            <p id="dashboard-total-fees-paid" class="dashboard-metric-value">0.00</p>
+          </article>
+          <article class="dashboard-metric-card">
+            <p class="dashboard-metric-label">Courses Joined</p>
+            <p id="dashboard-courses-joined" class="dashboard-metric-value">0</p>
+          </article>
+          <article class="dashboard-metric-card">
+            <p class="dashboard-metric-label">Course Completed</p>
+            <p id="dashboard-course-completed" class="dashboard-metric-value">0</p>
+          </article>
+          <article class="dashboard-metric-card">
+            <p class="dashboard-metric-label">Pending Fees</p>
+            <p id="dashboard-pending-fees" class="dashboard-metric-value">0.00</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="add-student">
+        <h2>Student</h2>
+        <div class="student-quick-actions">
+          <button id="student-action-add" type="button" class="student-quick-btn">Add Student</button>
+          <button id="student-action-modify" type="button" class="student-quick-btn">Modify Student</button>
+          <button id="student-action-delete" type="button" class="student-quick-btn danger">Delete Student</button>
+          <button id="student-action-show" type="button" class="student-quick-btn">Show Students</button>
+          <button id="student-action-full-details" type="button" class="student-quick-btn">Full Details</button>
+        </div>
+        <p id="student-quick-status" class="student-quick-status">Choose an action.</p>
+        <div class="student-action-panel" data-student-panel="add-student">
+          <h3 class="student-panel-title">Add Student Details</h3>
+          <form class="student-form">
+            <div class="ocr-box">
+              <label for="student-ocr-image">Upload Image</label>
+              <div class="image-input-row">
+                <input id="student-ocr-image" type="file" accept="image/*" capture="environment" />
+                <button id="camera-btn" class="icon-btn" type="button" aria-label="Capture from camera" title="Capture from camera">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 3l-1.8 2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-3.2L15 3H9zm3 4a6 6 0 100 12 6 6 0 000-12zm0 2.2a3.8 3.8 0 110 7.6 3.8 3.8 0 010-7.6z"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <div id="camera-panel" class="camera-panel hidden">
+                <video id="camera-video" autoplay playsinline></video>
+                <div class="camera-actions">
+                  <button id="capture-btn" type="button">Capture</button>
+                  <button id="close-camera-btn" type="button">Close Camera</button>
+                </div>
+              </div>
+              <button id="extract-btn" type="button">Extract Text</button>
+              <p id="ocr-status" class="ocr-status">Upload a student document image and click Extract Text.</p>
+              <label for="ocr-text-preview">Extracted Text</label>
+              <textarea id="ocr-text-preview" rows="4" readonly placeholder="OCR text will appear here"></textarea>
+            </div>
+
+            <div class="student-field">
+              <label for="student-id">Student ID</label>
+              <input id="student-id" type="text" readonly />
+            </div>
+
+            <div class="student-field">
+              <label for="student-name">Full Name</label>
+              <input id="student-name" type="text" placeholder="Enter full name" />
+            </div>
+
+            <div class="student-field">
+              <label for="student-email">Email</label>
+              <input id="student-email" type="email" placeholder="Enter email address" />
+            </div>
+
+            <div class="student-field">
+              <label for="student-phone">Phone</label>
+              <input id="student-phone" type="tel" placeholder="Enter phone number" />
+            </div>
+
+            <div class="student-field">
+              <label for="student-course">Course</label>
+              <select id="student-course">
+                <option value="">Select course</option>
+              </select>
+            </div>
+
+            <div class="student-field">
+              <label for="student-duration">Duration</label>
+              <input id="student-duration" type="text" placeholder="Auto from selected course" readonly />
+            </div>
+
+            <div class="student-field">
+              <label for="student-timings">Timings</label>
+              <select id="student-timings">
+                <option value="">Select timings</option>
+              </select>
+            </div>
+
+            <div class="student-field">
+              <label for="student-qualification">Qualification</label>
+              <select id="student-qualification">
+                <option value="">Select qualification</option>
+                <option value="SSC">SSC</option>
+                <option value="INTER">INTER</option>
+                <option value="DEGREE">DEGREE</option>
+                <option value="BTECH">BTECH</option>
+                <option value="POST GRADUATION">POST GRADUATION</option>
+                <option value="OTHER">OTHER</option>
+              </select>
+              <div id="student-qualification-other-wrap" class="qualification-other hidden">
+                <label for="student-qualification-other">Other Qualification</label>
+                <input id="student-qualification-other" type="text" placeholder="Enter other qualification" />
+              </div>
+            </div>
+
+            <div class="student-field">
+              <label for="student-mode">Mode</label>
+              <select id="student-mode">
+                <option value="">Select mode</option>
+                <option value="Online">Online</option>
+                <option value="Offline">Offline</option>
+                <option value="Online &amp; Offline">Online &amp; Offline</option>
+              </select>
+            </div>
+
+            <div class="student-field">
+              <label for="student-total-fees">Total Fees</label>
+              <input id="student-total-fees" type="number" min="0" step="1" placeholder="Enter total fees" />
+            </div>
+
+            <div class="student-field">
+              <label for="student-fees-paid">Fees Paid</label>
+              <input id="student-fees-paid" type="number" min="0" step="50" placeholder="Enter paid fees" />
+            </div>
+
+            <div class="student-field">
+              <label for="student-term-fees">Term Fees</label>
+              <select id="student-term-fees">
+                <option value="">Select term</option>
+                <option value="1">Term 1</option>
+                <option value="2">Term 2</option>
+                <option value="3">Term 3</option>
+                <option value="4">Term 4</option>
+              </select>
+            </div>
+
+            <div class="student-field">
+              <label for="student-number-of-terms">Number of Terms</label>
+              <select id="student-number-of-terms">
+                <option value="">Select number of terms</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+
+            <div class="student-field student-field-full">
+              <label for="student-address">Address</label>
+              <textarea id="student-address" rows="3" placeholder="Enter address"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit">Save Student</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="student-action-panel" data-student-panel="modify-student">
+          <h3 class="student-panel-title">Modify Student Details</h3>
+          <form id="student-modify-form" class="student-action-form student-modify-form">
+            <div class="student-lookup-box">
+              <h4 class="student-lookup-title">Search Student</h4>
+              <div class="compact-filter-grid">
+                <input id="modify-student-search-id" type="text" placeholder="ID" aria-label="Search by student ID" />
+                <input id="modify-student-search-name" type="text" placeholder="Name" aria-label="Search by student name" />
+                <select id="modify-student-search-course" aria-label="Search by course">
+                  <option value="">Course</option>
+                </select>
+                <select id="modify-student-search-month" aria-label="Search by joining month">
+                  <option value="">Month</option>
+                  <option value="1">Jan</option>
+                  <option value="2">Feb</option>
+                  <option value="3">Mar</option>
+                  <option value="4">Apr</option>
+                  <option value="5">May</option>
+                  <option value="6">Jun</option>
+                  <option value="7">Jul</option>
+                  <option value="8">Aug</option>
+                  <option value="9">Sep</option>
+                  <option value="10">Oct</option>
+                  <option value="11">Nov</option>
+                  <option value="12">Dec</option>
+                </select>
+                <input id="modify-student-search-year" type="number" min="1900" max="2100" step="1" placeholder="Year" aria-label="Search by joining year" />
+              </div>
+              <div class="form-actions compact-actions">
+                <button id="modify-student-search-btn" type="button">Search</button>
+                <button id="modify-student-search-reset-btn" type="button" class="secondary-btn">Reset</button>
+              </div>
+              <label for="modify-student-search-results">Search Results</label>
+              <select id="modify-student-search-results">
+                <option value="">Select student</option>
+              </select>
+              <p id="modify-student-search-status" class="student-action-status">Search by ID, name, course, month, or year.</p>
+            </div>
+
+            <div class="student-field student-field-full">
+              <label for="modify-student-id">Student ID</label>
+              <div class="student-inline-controls">
+                <input id="modify-student-id" type="text" placeholder="Enter student ID (e.g. STU-0001)" />
+                <button id="modify-student-load" type="button" class="secondary-btn">Load Details</button>
+              </div>
+            </div>
+
+            <div class="student-field">
+              <label for="modify-student-name">Full Name</label>
+              <input id="modify-student-name" type="text" />
+            </div>
+
+            <div class="student-field">
+              <label for="modify-student-email">Email</label>
+              <input id="modify-student-email" type="email" />
+            </div>
+
+            <div class="student-field">
+              <label for="modify-student-phone">Phone</label>
+              <input id="modify-student-phone" type="text" />
+            </div>
+
+            <div class="student-field">
+              <label for="modify-student-course">Course</label>
+              <select id="modify-student-course">
+                <option value="">Select course</option>
+              </select>
+            </div>
+
+            <div class="student-field">
+              <label for="modify-student-duration">Duration</label>
+              <input id="modify-student-duration" type="text" readonly />
+            </div>
+
+            <div class="student-field">
+              <label for="modify-student-timings">Timings</label>
+              <select id="modify-student-timings">
+                <option value="">Select timings</option>
+              </select>
+            </div>
+
+            <div class="student-field">
+              <label for="modify-student-qualification">Qualification</label>
+              <select id="modify-student-qualification">
+                <option value="">Select qualification</option>
+                <option value="SSC">SSC</option>
+                <option value="INTER">INTER</option>
+                <option value="DEGREE">DEGREE</option>
+                <option value="BTECH">BTECH</option>
+                <option value="POST GRADUATION">POST GRADUATION</option>
+                <option value="OTHER">OTHER</option>
+              </select>
+              <div id="modify-student-qualification-other-wrap" class="qualification-other hidden">
+                <label for="modify-student-qualification-other">Other Qualification</label>
+                <input id="modify-student-qualification-other" type="text" placeholder="Enter other qualification" />
+              </div>
+            </div>
+
+            <div class="student-field">
+              <label for="modify-student-mode">Mode</label>
+              <select id="modify-student-mode">
+                <option value="">Select mode</option>
+                <option value="Online">Online</option>
+                <option value="Offline">Offline</option>
+                <option value="Online &amp; Offline">Online &amp; Offline</option>
+              </select>
+            </div>
+
+            <div class="student-field">
+              <label for="modify-student-total-fees">Total Fees</label>
+              <input id="modify-student-total-fees" type="number" min="0" step="1" />
+            </div>
+
+            <div class="student-field">
+              <label for="modify-student-fees-paid">Fees Paid</label>
+              <input id="modify-student-fees-paid" type="number" min="0" step="50" />
+            </div>
+
+            <div class="student-field">
+              <label for="modify-student-term-fees">Term Fees</label>
+              <select id="modify-student-term-fees">
+                <option value="">Select term</option>
+                <option value="1">Term 1</option>
+                <option value="2">Term 2</option>
+                <option value="3">Term 3</option>
+                <option value="4">Term 4</option>
+              </select>
+            </div>
+
+            <div class="student-field">
+              <label for="modify-student-number-of-terms">Number of Terms</label>
+              <select id="modify-student-number-of-terms">
+                <option value="">Select number of terms</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+
+            <div class="student-field student-field-full">
+              <label for="modify-student-address">Address</label>
+              <textarea id="modify-student-address" rows="3"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button id="modify-student-save" type="submit">Update Student</button>
+            </div>
+            <p id="modify-student-status" class="student-action-status student-field-full">Load a student by ID to edit details.</p>
+          </form>
+        </div>
+
+        <div class="student-action-panel" data-student-panel="delete-student">
+          <h3 class="student-panel-title">Delete Student Details</h3>
+          <form id="student-delete-form" class="student-action-form">
+            <div class="student-lookup-box">
+              <h4 class="student-lookup-title">Search Student</h4>
+              <div class="compact-filter-grid">
+                <input id="delete-student-search-id" type="text" placeholder="ID" aria-label="Search by student ID" />
+                <input id="delete-student-search-name" type="text" placeholder="Name" aria-label="Search by student name" />
+                <select id="delete-student-search-course" aria-label="Search by course">
+                  <option value="">Course</option>
+                </select>
+                <select id="delete-student-search-month" aria-label="Search by joining month">
+                  <option value="">Month</option>
+                  <option value="1">Jan</option>
+                  <option value="2">Feb</option>
+                  <option value="3">Mar</option>
+                  <option value="4">Apr</option>
+                  <option value="5">May</option>
+                  <option value="6">Jun</option>
+                  <option value="7">Jul</option>
+                  <option value="8">Aug</option>
+                  <option value="9">Sep</option>
+                  <option value="10">Oct</option>
+                  <option value="11">Nov</option>
+                  <option value="12">Dec</option>
+                </select>
+                <input id="delete-student-search-year" type="number" min="1900" max="2100" step="1" placeholder="Year" aria-label="Search by joining year" />
+              </div>
+              <div class="form-actions compact-actions">
+                <button id="delete-student-search-btn" type="button">Search</button>
+                <button id="delete-student-search-reset-btn" type="button" class="secondary-btn">Reset</button>
+              </div>
+              <label for="delete-student-search-results">Search Results</label>
+              <select id="delete-student-search-results">
+                <option value="">Select student</option>
+              </select>
+              <p id="delete-student-search-status" class="student-action-status">Search by ID, name, course, month, or year.</p>
+            </div>
+
+            <label for="delete-student-id">Student ID</label>
+            <input id="delete-student-id" type="text" placeholder="Enter student ID to delete" />
+
+            <div class="form-actions">
+              <button id="delete-student-confirm" type="submit" class="danger-btn">Delete Student</button>
+            </div>
+            <p id="delete-student-status" class="student-action-status">Deleting a student also deletes all fee records for that student.</p>
+          </form>
+        </div>
+
+        <div class="student-action-panel" data-student-panel="show-students">
+          <h3 class="student-panel-title">Show Students</h3>
+          <form id="show-student-filters" class="show-student-filters">
+            <div class="compact-filter-grid">
+              <input id="filter-student-id" type="text" placeholder="ID" aria-label="Student ID" />
+              <input id="filter-student-name" type="text" placeholder="Name" aria-label="Name" />
+              <select id="filter-student-course" aria-label="Course">
+                <option value="">Course</option>
+              </select>
+              <select id="filter-join-month" aria-label="Joining month">
+                <option value="">Month</option>
+                <option value="1">Jan</option>
+                <option value="2">Feb</option>
+                <option value="3">Mar</option>
+                <option value="4">Apr</option>
+                <option value="5">May</option>
+                <option value="6">Jun</option>
+                <option value="7">Jul</option>
+                <option value="8">Aug</option>
+                <option value="9">Sep</option>
+                <option value="10">Oct</option>
+                <option value="11">Nov</option>
+                <option value="12">Dec</option>
+              </select>
+              <input id="filter-join-year" type="number" min="1900" max="2100" step="1" placeholder="Year" aria-label="Joining year" />
+            </div>
+            <div class="form-actions compact-actions">
+              <button id="show-student-search-btn" type="submit">Search</button>
+              <button id="show-student-reset-btn" type="button" class="secondary-btn">Reset</button>
+            </div>
+          </form>
+          <p id="show-student-status" class="show-student-status">Load all students or apply filters.</p>
+          <div id="show-student-results" class="show-student-results"></div>
+        </div>
+
+        <div class="student-action-panel" data-student-panel="full-details">
+          <h3 class="student-panel-title">Student Full Details</h3>
+          <form id="student-full-details-filters" class="show-student-filters">
+            <div class="compact-filter-grid">
+              <input
+                id="student-full-filter-query"
+                type="text"
+                placeholder="Search by ID, name, email, phone, course"
+                aria-label="Search full details"
+              />
+              <select id="student-full-filter-course" aria-label="Course">
+                <option value="">Course</option>
+              </select>
+              <select id="student-full-filter-mode" aria-label="Mode">
+                <option value="">Mode</option>
+                <option value="Online">Online</option>
+                <option value="Offline">Offline</option>
+                <option value="Online &amp; Offline">Online &amp; Offline</option>
+              </select>
+              <select id="student-full-filter-month" aria-label="Joining month">
+                <option value="">Month</option>
+                <option value="1">Jan</option>
+                <option value="2">Feb</option>
+                <option value="3">Mar</option>
+                <option value="4">Apr</option>
+                <option value="5">May</option>
+                <option value="6">Jun</option>
+                <option value="7">Jul</option>
+                <option value="8">Aug</option>
+                <option value="9">Sep</option>
+                <option value="10">Oct</option>
+                <option value="11">Nov</option>
+                <option value="12">Dec</option>
+              </select>
+              <input id="student-full-filter-year" type="number" min="1900" max="2100" step="1" placeholder="Year" aria-label="Joining year" />
+            </div>
+            <div class="form-actions compact-actions">
+              <button id="student-full-search-btn" type="submit">Search</button>
+              <button id="student-full-reset-btn" type="button" class="secondary-btn">Reset</button>
+            </div>
+          </form>
+          <p id="student-full-status" class="show-student-status">Load full student details and search here.</p>
+          <div id="student-full-results" class="show-student-results"></div>
+        </div>
+      </section>
+
+      <section class="view" id="find-student">
+        <h2>Trainer</h2>
+        <div class="trainer-quick-actions">
+          <button id="trainer-action-add" type="button" class="trainer-quick-btn">Add Trainer</button>
+          <button id="trainer-action-modify" type="button" class="trainer-quick-btn">Modify Trainer</button>
+          <button id="trainer-action-delete" type="button" class="trainer-quick-btn danger">Delete Trainer</button>
+          <button id="trainer-action-show" type="button" class="trainer-quick-btn">Show Trainers</button>
+          <button id="trainer-action-salaries" type="button" class="trainer-quick-btn">Salaries</button>
+        </div>
+        <p id="trainer-quick-status" class="trainer-quick-status">Choose an action.</p>
+
+        <div class="trainer-action-panel" data-trainer-panel="add-trainer">
+          <h3 class="trainer-panel-title">Add Trainer Details</h3>
+          <form id="trainer-add-form" class="trainer-action-form">
+            <label for="trainer-id">Trainer ID</label>
+            <input id="trainer-id" type="text" readonly />
+
+            <label for="trainer-name">Full Name</label>
+            <input id="trainer-name" type="text" placeholder="Enter full name" />
+
+            <label for="trainer-email">Email</label>
+            <input id="trainer-email" type="email" placeholder="Enter email address" />
+
+            <label for="trainer-phone">Phone</label>
+            <input id="trainer-phone" type="text" placeholder="Enter phone number" />
+
+            <label for="trainer-specialization-group">Specialization</label>
+            <div id="trainer-specialization-group" class="multi-checkbox-group" role="group" aria-label="Select trainer specializations">
+              <p class="multi-checkbox-help">Select one or more courses.</p>
+            </div>
+
+            <label for="trainer-mode">Mode</label>
+            <select id="trainer-mode">
+              <option value="">Select mode</option>
+              <option value="Online">Online</option>
+              <option value="Offline">Offline</option>
+              <option value="Online &amp; Offline">Online &amp; Offline</option>
+            </select>
+
+            <label for="trainer-address">Address</label>
+            <textarea id="trainer-address" rows="3" placeholder="Enter address"></textarea>
+
+            <div class="form-actions">
+              <button id="trainer-save-btn" type="submit">Save Trainer</button>
+            </div>
+            <p id="trainer-add-status" class="trainer-action-status">Fill details and save trainer.</p>
+          </form>
+        </div>
+
+        <div class="trainer-action-panel" data-trainer-panel="modify-trainer">
+          <h3 class="trainer-panel-title">Modify Trainer Details</h3>
+          <form id="trainer-modify-form" class="trainer-action-form">
+            <div class="student-lookup-box">
+              <h4 class="student-lookup-title">Search Trainer</h4>
+              <div class="compact-filter-grid">
+                <input id="trainer-modify-search-id" type="text" placeholder="ID" aria-label="Search by trainer ID" />
+                <input id="trainer-modify-search-name" type="text" placeholder="Name" aria-label="Search by trainer name" />
+                <select id="trainer-modify-search-specialization" aria-label="Search by specialization">
+                  <option value="">Specialization</option>
+                </select>
+                <select id="trainer-modify-search-mode" aria-label="Search by mode">
+                  <option value="">Mode</option>
+                  <option value="Online">Online</option>
+                  <option value="Offline">Offline</option>
+                  <option value="Online &amp; Offline">Online &amp; Offline</option>
+                </select>
+                <select id="trainer-modify-search-month" aria-label="Search by joining month">
+                  <option value="">Month</option>
+                  <option value="1">Jan</option>
+                  <option value="2">Feb</option>
+                  <option value="3">Mar</option>
+                  <option value="4">Apr</option>
+                  <option value="5">May</option>
+                  <option value="6">Jun</option>
+                  <option value="7">Jul</option>
+                  <option value="8">Aug</option>
+                  <option value="9">Sep</option>
+                  <option value="10">Oct</option>
+                  <option value="11">Nov</option>
+                  <option value="12">Dec</option>
+                </select>
+                <input id="trainer-modify-search-year" type="number" min="1900" max="2100" step="1" placeholder="Year" aria-label="Search by joining year" />
+              </div>
+              <div class="form-actions compact-actions">
+                <button id="trainer-modify-search-btn" type="button">Search</button>
+                <button id="trainer-modify-search-reset-btn" type="button" class="secondary-btn">Reset</button>
+              </div>
+              <label for="trainer-modify-search-results">Search Results</label>
+              <select id="trainer-modify-search-results">
+                <option value="">Select trainer</option>
+              </select>
+              <p id="trainer-modify-search-status" class="trainer-action-status">Search by ID, name, specialization, mode, month, or year.</p>
+            </div>
+
+            <label for="trainer-modify-id">Trainer ID</label>
+            <div class="trainer-inline-controls">
+              <input id="trainer-modify-id" type="text" placeholder="Enter trainer ID (e.g. TRN-0001)" />
+              <button id="trainer-modify-load-btn" type="button" class="secondary-btn">Load Details</button>
+            </div>
+
+            <label for="trainer-modify-name">Full Name</label>
+            <input id="trainer-modify-name" type="text" />
+
+            <label for="trainer-modify-email">Email</label>
+            <input id="trainer-modify-email" type="email" />
+
+            <label for="trainer-modify-phone">Phone</label>
+            <input id="trainer-modify-phone" type="text" />
+
+            <label for="trainer-modify-specialization-group">Specialization</label>
+            <div id="trainer-modify-specialization-group" class="multi-checkbox-group" role="group" aria-label="Select trainer specializations">
+              <p class="multi-checkbox-help">Select one or more courses.</p>
+            </div>
+
+            <label for="trainer-modify-mode">Mode</label>
+            <select id="trainer-modify-mode">
+              <option value="">Select mode</option>
+              <option value="Online">Online</option>
+              <option value="Offline">Offline</option>
+              <option value="Online &amp; Offline">Online &amp; Offline</option>
+            </select>
+
+            <label for="trainer-modify-address">Address</label>
+            <textarea id="trainer-modify-address" rows="3"></textarea>
+
+            <div class="form-actions">
+              <button id="trainer-modify-save-btn" type="submit">Update Trainer</button>
+            </div>
+            <p id="trainer-modify-status" class="trainer-action-status">Load a trainer by ID to edit details.</p>
+          </form>
+        </div>
+
+        <div class="trainer-action-panel" data-trainer-panel="delete-trainer">
+          <h3 class="trainer-panel-title">Delete Trainer</h3>
+          <form id="trainer-delete-form" class="trainer-action-form">
+            <div class="student-lookup-box">
+              <h4 class="student-lookup-title">Search Trainer</h4>
+              <div class="compact-filter-grid">
+                <input id="trainer-delete-search-id" type="text" placeholder="ID" aria-label="Search by trainer ID" />
+                <input id="trainer-delete-search-name" type="text" placeholder="Name" aria-label="Search by trainer name" />
+                <select id="trainer-delete-search-specialization" aria-label="Search by specialization">
+                  <option value="">Specialization</option>
+                </select>
+                <select id="trainer-delete-search-mode" aria-label="Search by mode">
+                  <option value="">Mode</option>
+                  <option value="Online">Online</option>
+                  <option value="Offline">Offline</option>
+                  <option value="Online &amp; Offline">Online &amp; Offline</option>
+                </select>
+                <select id="trainer-delete-search-month" aria-label="Search by joining month">
+                  <option value="">Month</option>
+                  <option value="1">Jan</option>
+                  <option value="2">Feb</option>
+                  <option value="3">Mar</option>
+                  <option value="4">Apr</option>
+                  <option value="5">May</option>
+                  <option value="6">Jun</option>
+                  <option value="7">Jul</option>
+                  <option value="8">Aug</option>
+                  <option value="9">Sep</option>
+                  <option value="10">Oct</option>
+                  <option value="11">Nov</option>
+                  <option value="12">Dec</option>
+                </select>
+                <input id="trainer-delete-search-year" type="number" min="1900" max="2100" step="1" placeholder="Year" aria-label="Search by joining year" />
+              </div>
+              <div class="form-actions compact-actions">
+                <button id="trainer-delete-search-btn" type="button">Search</button>
+                <button id="trainer-delete-search-reset-btn" type="button" class="secondary-btn">Reset</button>
+              </div>
+              <label for="trainer-delete-search-results">Search Results</label>
+              <select id="trainer-delete-search-results">
+                <option value="">Select trainer</option>
+              </select>
+              <p id="trainer-delete-search-status" class="trainer-action-status">Search by ID, name, specialization, mode, month, or year.</p>
+            </div>
+
+            <label for="trainer-delete-id">Trainer ID</label>
+            <input id="trainer-delete-id" type="text" placeholder="Enter trainer ID to delete" />
+
+            <div class="form-actions">
+              <button id="trainer-delete-btn" type="submit" class="danger-btn">Delete Trainer</button>
+            </div>
+            <p id="trainer-delete-status" class="trainer-action-status">Deleting a trainer also deletes all salary records for that trainer.</p>
+          </form>
+        </div>
+
+        <div class="trainer-action-panel" data-trainer-panel="show-trainers">
+          <h3 class="trainer-panel-title">Show Trainers</h3>
+          <form id="trainer-show-form" class="show-student-filters">
+            <div class="compact-filter-grid">
+              <input id="trainer-filter-id" type="text" placeholder="Trainer ID" aria-label="Trainer ID" />
+              <input id="trainer-filter-name" type="text" placeholder="Name" aria-label="Name" />
+              <select id="trainer-filter-specialization" aria-label="Specialization">
+                <option value="">Specialization</option>
+              </select>
+              <select id="trainer-filter-mode" aria-label="Mode">
+                <option value="">Mode</option>
+                <option value="Online">Online</option>
+                <option value="Offline">Offline</option>
+                <option value="Online &amp; Offline">Online &amp; Offline</option>
+              </select>
+              <select id="trainer-filter-month" aria-label="Joining month">
+                <option value="">Month</option>
+                <option value="1">Jan</option>
+                <option value="2">Feb</option>
+                <option value="3">Mar</option>
+                <option value="4">Apr</option>
+                <option value="5">May</option>
+                <option value="6">Jun</option>
+                <option value="7">Jul</option>
+                <option value="8">Aug</option>
+                <option value="9">Sep</option>
+                <option value="10">Oct</option>
+                <option value="11">Nov</option>
+                <option value="12">Dec</option>
+              </select>
+              <input id="trainer-filter-year" type="number" min="1900" max="2100" step="1" placeholder="Year" aria-label="Joining year" />
+            </div>
+            <div class="form-actions compact-actions">
+              <button id="trainer-show-search-btn" type="submit">Search</button>
+              <button id="trainer-show-reset-btn" type="button" class="secondary-btn">Reset</button>
+            </div>
+          </form>
+          <p id="trainer-show-status" class="show-student-status">Load all trainers or apply filters.</p>
+          <div id="trainer-show-results" class="show-student-results"></div>
+        </div>
+
+        <div class="trainer-action-panel" data-trainer-panel="salaries">
+          <h3 class="trainer-panel-title">Trainer Salaries</h3>
+          <div class="student-lookup-box show-student-filters">
+            <h4 class="student-lookup-title">Search Trainer</h4>
+            <div class="compact-filter-grid">
+              <input id="trainer-salary-search-id" type="text" placeholder="ID" aria-label="Search by trainer ID" />
+              <input id="trainer-salary-search-name" type="text" placeholder="Name" aria-label="Search by trainer name" />
+              <select id="trainer-salary-search-specialization" aria-label="Search by specialization">
+                <option value="">Specialization</option>
+              </select>
+              <select id="trainer-salary-search-mode" aria-label="Search by mode">
+                <option value="">Mode</option>
+                <option value="Online">Online</option>
+                <option value="Offline">Offline</option>
+                <option value="Online &amp; Offline">Online &amp; Offline</option>
+              </select>
+              <select id="trainer-salary-search-month" aria-label="Search by joining month">
+                <option value="">Month</option>
+                <option value="1">Jan</option>
+                <option value="2">Feb</option>
+                <option value="3">Mar</option>
+                <option value="4">Apr</option>
+                <option value="5">May</option>
+                <option value="6">Jun</option>
+                <option value="7">Jul</option>
+                <option value="8">Aug</option>
+                <option value="9">Sep</option>
+                <option value="10">Oct</option>
+                <option value="11">Nov</option>
+                <option value="12">Dec</option>
+              </select>
+              <input id="trainer-salary-search-year" type="number" min="1900" max="2100" step="1" placeholder="Year" aria-label="Search by joining year" />
+            </div>
+            <div class="form-actions compact-actions">
+              <button id="trainer-salary-search-btn" type="button">Search</button>
+              <button id="trainer-salary-search-reset-btn" type="button" class="secondary-btn">Reset</button>
+            </div>
+            <label for="trainer-salary-search-results">Search Results</label>
+            <select id="trainer-salary-search-results">
+              <option value="">Select trainer</option>
+            </select>
+            <p id="trainer-salary-search-status" class="trainer-action-status">Search by ID, name, specialization, mode, month, or year.</p>
+          </div>
+
+          <form id="trainer-salary-add-form" class="trainer-action-form">
+            <label for="trainer-salary-trainer-id">Trainer ID</label>
+            <input id="trainer-salary-trainer-id" type="text" placeholder="Enter trainer ID (e.g. TRN-0001)" />
+
+            <label for="trainer-salary-month">Salary Month</label>
+            <input id="trainer-salary-month" type="month" />
+
+            <label for="trainer-salary-amount">Amount</label>
+            <input id="trainer-salary-amount" type="number" min="0.01" step="0.01" placeholder="Enter salary amount" />
+
+            <label for="trainer-salary-date">Paid Date</label>
+            <input id="trainer-salary-date" type="date" />
+
+            <label for="trainer-salary-voucher">Voucher Number</label>
+            <input id="trainer-salary-voucher" type="text" readonly />
+
+            <div class="form-actions">
+              <button id="trainer-salary-save-btn" type="submit">Save Salary</button>
+            </div>
+            <p id="trainer-salary-add-status" class="trainer-action-status">Fill salary details and save.</p>
+          </form>
+
+          <form id="trainer-salary-modify-form" class="trainer-action-form">
+            <label for="trainer-salary-modify-trainer-id">Trainer ID</label>
+            <input id="trainer-salary-modify-trainer-id" type="text" placeholder="Enter trainer ID (e.g. TRN-0001)" />
+
+            <label for="trainer-salary-modify-voucher">Voucher Number</label>
+            <div class="trainer-inline-controls">
+              <input id="trainer-salary-modify-voucher" type="text" placeholder="Enter voucher number (e.g. SAL-00001)" />
+              <button id="trainer-salary-load-btn" type="button" class="secondary-btn">Load Salary</button>
+            </div>
+
+            <label for="trainer-salary-modify-month">Salary Month</label>
+            <input id="trainer-salary-modify-month" type="month" />
+
+            <label for="trainer-salary-modify-amount">Amount</label>
+            <input id="trainer-salary-modify-amount" type="number" min="0.01" step="0.01" />
+
+            <label for="trainer-salary-modify-date">Paid Date</label>
+            <input id="trainer-salary-modify-date" type="date" />
+
+            <div class="form-actions">
+              <button id="trainer-salary-modify-save-btn" type="submit">Update Salary</button>
+            </div>
+            <p id="trainer-salary-modify-status" class="trainer-action-status">Load salary by Trainer ID and Voucher Number to edit.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="view" id="non-teaching">
+        <h2>Non-Teaching</h2>
+        <div class="staff-quick-actions">
+          <button id="staff-action-add" type="button" class="staff-quick-btn">Add Staff</button>
+          <button id="staff-action-modify" type="button" class="staff-quick-btn">Modify Staff</button>
+          <button id="staff-action-delete" type="button" class="staff-quick-btn danger">Delete Staff</button>
+          <button id="staff-action-salary" type="button" class="staff-quick-btn">Salary</button>
+        </div>
+        <p id="staff-quick-status" class="staff-quick-status">Choose an action.</p>
+
+        <div class="staff-action-panel" data-staff-panel="add-staff">
+          <h3 class="staff-panel-title">Add Staff Details</h3>
+          <form id="staff-add-form" class="staff-action-form">
+            <label for="staff-id">Staff ID</label>
+            <input id="staff-id" type="text" readonly />
+
+            <label for="staff-name">Full Name</label>
+            <input id="staff-name" type="text" placeholder="Enter full name" />
+
+            <label for="staff-email">Email</label>
+            <input id="staff-email" type="email" placeholder="Enter email address" />
+
+            <label for="staff-phone">Phone</label>
+            <input id="staff-phone" type="text" placeholder="Enter phone number" />
+
+            <label for="staff-designation">Designation</label>
+            <input id="staff-designation" type="text" placeholder="Enter designation" />
+
+            <label for="staff-address">Address</label>
+            <textarea id="staff-address" rows="3" placeholder="Enter address"></textarea>
+
+            <div class="form-actions">
+              <button id="staff-save-btn" type="submit">Save Staff</button>
+            </div>
+            <p id="staff-add-status" class="staff-action-status">Fill details and save staff.</p>
+          </form>
+        </div>
+
+        <div class="staff-action-panel" data-staff-panel="modify-staff">
+          <h3 class="staff-panel-title">Modify Staff Details</h3>
+          <form id="staff-modify-form" class="staff-action-form">
+            <div class="student-lookup-box">
+              <h4 class="student-lookup-title">Search Staff</h4>
+              <div class="compact-filter-grid">
+                <input id="staff-modify-search-id" type="text" placeholder="ID" aria-label="Search by staff ID" />
+                <input id="staff-modify-search-name" type="text" placeholder="Name" aria-label="Search by staff name" />
+                <input id="staff-modify-search-designation" type="text" placeholder="Designation" aria-label="Search by designation" />
+                <select id="staff-modify-search-month" aria-label="Search by joining month">
+                  <option value="">Month</option>
+                  <option value="1">Jan</option>
+                  <option value="2">Feb</option>
+                  <option value="3">Mar</option>
+                  <option value="4">Apr</option>
+                  <option value="5">May</option>
+                  <option value="6">Jun</option>
+                  <option value="7">Jul</option>
+                  <option value="8">Aug</option>
+                  <option value="9">Sep</option>
+                  <option value="10">Oct</option>
+                  <option value="11">Nov</option>
+                  <option value="12">Dec</option>
+                </select>
+                <input id="staff-modify-search-year" type="number" min="1900" max="2100" step="1" placeholder="Year" aria-label="Search by joining year" />
+              </div>
+              <div class="form-actions compact-actions">
+                <button id="staff-modify-search-btn" type="button">Search</button>
+                <button id="staff-modify-search-reset-btn" type="button" class="secondary-btn">Reset</button>
+              </div>
+              <label for="staff-modify-search-results">Search Results</label>
+              <select id="staff-modify-search-results">
+                <option value="">Select staff</option>
+              </select>
+              <p id="staff-modify-search-status" class="staff-action-status">Search by ID, name, designation, month, or year.</p>
+            </div>
+
+            <label for="staff-modify-id">Staff ID</label>
+            <div class="staff-inline-controls">
+              <input id="staff-modify-id" type="text" placeholder="Enter staff ID (e.g. STF-0001)" />
+              <button id="staff-modify-load-btn" type="button" class="secondary-btn">Load Details</button>
+            </div>
+
+            <label for="staff-modify-name">Full Name</label>
+            <input id="staff-modify-name" type="text" />
+
+            <label for="staff-modify-email">Email</label>
+            <input id="staff-modify-email" type="email" />
+
+            <label for="staff-modify-phone">Phone</label>
+            <input id="staff-modify-phone" type="text" />
+
+            <label for="staff-modify-designation">Designation</label>
+            <input id="staff-modify-designation" type="text" />
+
+            <label for="staff-modify-address">Address</label>
+            <textarea id="staff-modify-address" rows="3"></textarea>
+
+            <div class="form-actions">
+              <button id="staff-modify-save-btn" type="submit">Update Staff</button>
+            </div>
+            <p id="staff-modify-status" class="staff-action-status">Load a staff record by ID to edit details.</p>
+          </form>
+        </div>
+
+        <div class="staff-action-panel" data-staff-panel="delete-staff">
+          <h3 class="staff-panel-title">Delete Staff</h3>
+          <form id="staff-delete-form" class="staff-action-form">
+            <div class="student-lookup-box">
+              <h4 class="student-lookup-title">Search Staff</h4>
+              <div class="compact-filter-grid">
+                <input id="staff-delete-search-id" type="text" placeholder="ID" aria-label="Search by staff ID" />
+                <input id="staff-delete-search-name" type="text" placeholder="Name" aria-label="Search by staff name" />
+                <input id="staff-delete-search-designation" type="text" placeholder="Designation" aria-label="Search by designation" />
+                <select id="staff-delete-search-month" aria-label="Search by joining month">
+                  <option value="">Month</option>
+                  <option value="1">Jan</option>
+                  <option value="2">Feb</option>
+                  <option value="3">Mar</option>
+                  <option value="4">Apr</option>
+                  <option value="5">May</option>
+                  <option value="6">Jun</option>
+                  <option value="7">Jul</option>
+                  <option value="8">Aug</option>
+                  <option value="9">Sep</option>
+                  <option value="10">Oct</option>
+                  <option value="11">Nov</option>
+                  <option value="12">Dec</option>
+                </select>
+                <input id="staff-delete-search-year" type="number" min="1900" max="2100" step="1" placeholder="Year" aria-label="Search by joining year" />
+              </div>
+              <div class="form-actions compact-actions">
+                <button id="staff-delete-search-btn" type="button">Search</button>
+                <button id="staff-delete-search-reset-btn" type="button" class="secondary-btn">Reset</button>
+              </div>
+              <label for="staff-delete-search-results">Search Results</label>
+              <select id="staff-delete-search-results">
+                <option value="">Select staff</option>
+              </select>
+              <p id="staff-delete-search-status" class="staff-action-status">Search by ID, name, designation, month, or year.</p>
+            </div>
+
+            <label for="staff-delete-id">Staff ID</label>
+            <input id="staff-delete-id" type="text" placeholder="Enter staff ID to delete" />
+
+            <div class="form-actions">
+              <button id="staff-delete-btn" type="submit" class="danger-btn">Delete Staff</button>
+            </div>
+            <p id="staff-delete-status" class="staff-action-status">Deleting staff also removes all salary records for that staff.</p>
+          </form>
+        </div>
+
+        <div class="staff-action-panel" data-staff-panel="salary">
+          <h3 class="staff-panel-title">Staff Salary</h3>
+          <form id="staff-salary-add-form" class="staff-action-form">
+            <label for="staff-salary-staff-id">Staff ID</label>
+            <input id="staff-salary-staff-id" type="text" placeholder="Enter staff ID (e.g. STF-0001)" />
+
+            <label for="staff-salary-month">Salary Month</label>
+            <input id="staff-salary-month" type="month" />
+
+            <label for="staff-salary-amount">Amount</label>
+            <input id="staff-salary-amount" type="number" min="0.01" step="0.01" placeholder="Enter salary amount" />
+
+            <label for="staff-salary-date">Paid Date</label>
+            <input id="staff-salary-date" type="date" />
+
+            <label for="staff-salary-voucher">Voucher Number</label>
+            <input id="staff-salary-voucher" type="text" readonly />
+
+            <div class="form-actions">
+              <button id="staff-salary-save-btn" type="submit">Save Salary</button>
+            </div>
+            <p id="staff-salary-add-status" class="staff-action-status">Fill salary details and save.</p>
+          </form>
+
+          <form id="staff-salary-modify-form" class="staff-action-form">
+            <label for="staff-salary-modify-staff-id">Staff ID</label>
+            <input id="staff-salary-modify-staff-id" type="text" placeholder="Enter staff ID (e.g. STF-0001)" />
+
+            <label for="staff-salary-modify-voucher">Voucher Number</label>
+            <div class="staff-inline-controls">
+              <input id="staff-salary-modify-voucher" type="text" placeholder="Enter voucher number (e.g. STFSAL-00001)" />
+              <button id="staff-salary-load-btn" type="button" class="secondary-btn">Load Salary</button>
+            </div>
+
+            <label for="staff-salary-modify-month">Salary Month</label>
+            <input id="staff-salary-modify-month" type="month" />
+
+            <label for="staff-salary-modify-amount">Amount</label>
+            <input id="staff-salary-modify-amount" type="number" min="0.01" step="0.01" />
+
+            <label for="staff-salary-modify-date">Paid Date</label>
+            <input id="staff-salary-modify-date" type="date" />
+
+            <div class="form-actions">
+              <button id="staff-salary-modify-save-btn" type="submit">Update Salary</button>
+            </div>
+            <p id="staff-salary-modify-status" class="staff-action-status">Load salary by Staff ID and Voucher Number to edit.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="view" id="fees">
+        <h2>Fees</h2>
+        <div class="fees-quick-actions">
+          <button id="fees-action-add" type="button" class="fees-quick-btn active">Add Fees</button>
+          <button id="fees-action-modify" type="button" class="fees-quick-btn">Modify Fees</button>
+          <button id="fees-action-balance" type="button" class="fees-quick-btn">View Balance Fees</button>
+          <button id="fees-action-complete" type="button" class="fees-quick-btn">Complete Paid Fees</button>
+          <button id="fees-action-pending" type="button" class="fees-quick-btn">All Pending Fees</button>
+        </div>
+        <p id="fees-quick-status" class="fees-quick-status">Choose an action.</p>
+
+        <div class="fees-action-panel active" data-fees-panel="add-fees">
+          <h3 class="fees-panel-title">Add Fees</h3>
+          <form id="fees-add-form" class="fees-form">
+            <div class="fees-lookup-box">
+              <h4 class="fees-lookup-title">Search Student</h4>
+              <div class="compact-filter-grid">
+                <input id="fees-add-search-id" type="text" placeholder="ID" aria-label="Search by student ID" />
+                <input id="fees-add-search-name" type="text" placeholder="Name" aria-label="Search by student name" />
+                <select id="fees-add-search-course" aria-label="Search by course">
+                  <option value="">Course</option>
+                </select>
+                <select id="fees-add-search-month" aria-label="Search by joining month">
+                  <option value="">Month</option>
+                  <option value="1">Jan</option>
+                  <option value="2">Feb</option>
+                  <option value="3">Mar</option>
+                  <option value="4">Apr</option>
+                  <option value="5">May</option>
+                  <option value="6">Jun</option>
+                  <option value="7">Jul</option>
+                  <option value="8">Aug</option>
+                  <option value="9">Sep</option>
+                  <option value="10">Oct</option>
+                  <option value="11">Nov</option>
+                  <option value="12">Dec</option>
+                </select>
+                <select id="fees-add-search-term" aria-label="Search by term">
+                  <option value="">Term</option>
+                  <option value="1">Term 1</option>
+                  <option value="2">Term 2</option>
+                  <option value="3">Term 3</option>
+                  <option value="4">Term 4</option>
+                </select>
+                <input id="fees-add-search-year" type="number" min="1900" max="2100" step="1" placeholder="Year" aria-label="Search by joining year" />
+              </div>
+              <div class="form-actions compact-actions">
+                <button id="fees-add-search-btn" type="button">Search</button>
+                <button id="fees-add-search-reset-btn" type="button" class="secondary-btn">Reset</button>
+              </div>
+              <label for="fees-add-search-results">Search Results</label>
+              <select id="fees-add-search-results">
+                <option value="">Select student</option>
+              </select>
+              <p id="fees-add-search-status" class="fees-status">Search by ID, name, course, month, term, or year.</p>
+            </div>
+
+            <label for="fees-student-id">Student ID</label>
+            <input id="fees-student-id" type="text" placeholder="Enter student ID (e.g. STU-0001)" />
+
+            <label for="fees-term">Term</label>
+            <select id="fees-term">
+              <option value="">Select term</option>
+              <option value="1">Term 1</option>
+              <option value="2">Term 2</option>
+              <option value="3">Term 3</option>
+              <option value="4">Term 4</option>
+            </select>
+
+            <label for="fees-amount">Amount</label>
+            <input id="fees-amount" type="number" min="1" step="1" placeholder="Enter fee amount" />
+
+            <label for="fees-date">Date</label>
+            <input id="fees-date" type="date" />
+
+            <label for="fees-receipt-number">Receipt Number</label>
+            <input id="fees-receipt-number" type="text" readonly />
+
+            <div class="form-actions">
+              <button id="save-fee-btn" type="submit">Save Fee</button>
+            </div>
+
+            <p id="fees-status" class="fees-status">Fill fee details and click Save Fee.</p>
+          </form>
+        </div>
+
+        <div class="fees-action-panel" data-fees-panel="modify-fees">
+          <h3 class="fees-panel-title">Modify Fees</h3>
+          <form id="fees-modify-form" class="fees-form">
+            <div class="fees-lookup-box">
+              <h4 class="fees-lookup-title">Search Student</h4>
+              <div class="compact-filter-grid">
+                <input id="fees-modify-search-id" type="text" placeholder="ID" aria-label="Search by student ID" />
+                <input id="fees-modify-search-name" type="text" placeholder="Name" aria-label="Search by student name" />
+                <select id="fees-modify-search-course" aria-label="Search by course">
+                  <option value="">Course</option>
+                </select>
+                <select id="fees-modify-search-month" aria-label="Search by joining month">
+                  <option value="">Month</option>
+                  <option value="1">Jan</option>
+                  <option value="2">Feb</option>
+                  <option value="3">Mar</option>
+                  <option value="4">Apr</option>
+                  <option value="5">May</option>
+                  <option value="6">Jun</option>
+                  <option value="7">Jul</option>
+                  <option value="8">Aug</option>
+                  <option value="9">Sep</option>
+                  <option value="10">Oct</option>
+                  <option value="11">Nov</option>
+                  <option value="12">Dec</option>
+                </select>
+                <input id="fees-modify-search-year" type="number" min="1900" max="2100" step="1" placeholder="Year" aria-label="Search by joining year" />
+              </div>
+              <div class="form-actions compact-actions">
+                <button id="fees-modify-search-btn" type="button">Search</button>
+                <button id="fees-modify-search-reset-btn" type="button" class="secondary-btn">Reset</button>
+              </div>
+              <label for="fees-modify-search-results">Search Results</label>
+              <select id="fees-modify-search-results">
+                <option value="">Select student</option>
+              </select>
+              <p id="fees-modify-search-status" class="fees-status">Search by ID, name, course, month, or year.</p>
+            </div>
+
+            <label for="fees-modify-student-id">Student ID</label>
+            <input id="fees-modify-student-id" type="text" placeholder="Enter student ID (e.g. STU-0001)" />
+
+            <label for="fees-modify-receipt">Receipt Number</label>
+            <div class="staff-inline-controls">
+              <input id="fees-modify-receipt" type="text" placeholder="Enter receipt number (e.g. RCPT-00001)" />
+              <button id="fees-modify-load" type="button" class="secondary-btn">Load Fee</button>
+            </div>
+
+            <label for="fees-modify-term">Term</label>
+            <select id="fees-modify-term">
+              <option value="">Select term</option>
+              <option value="1">Term 1</option>
+              <option value="2">Term 2</option>
+              <option value="3">Term 3</option>
+              <option value="4">Term 4</option>
+            </select>
+
+            <label for="fees-modify-amount">Amount</label>
+            <input id="fees-modify-amount" type="number" min="1" step="1" placeholder="Enter fee amount" />
+
+            <label for="fees-modify-date">Date</label>
+            <input id="fees-modify-date" type="date" />
+
+            <div class="form-actions">
+              <button id="fees-modify-save" type="submit">Update Fee</button>
+            </div>
+
+            <p id="fees-modify-status" class="fees-status">Load a fee by Student ID and Receipt Number to edit.</p>
+          </form>
+        </div>
+
+        <div class="fees-action-panel" data-fees-panel="balance-fees">
+          <h3 class="fees-panel-title">View Balance Fees</h3>
+          <form id="fees-balance-search-form" class="fees-form">
+            <div class="fees-lookup-box">
+              <h4 class="fees-lookup-title">Search Student</h4>
+              <div class="compact-filter-grid">
+                <input id="fees-balance-search-id" type="text" placeholder="ID" aria-label="Search by student ID" />
+                <input id="fees-balance-search-name" type="text" placeholder="Name" aria-label="Search by student name" />
+                <select id="fees-balance-search-course" aria-label="Search by course">
+                  <option value="">Course</option>
+                </select>
+                <select id="fees-balance-search-month" aria-label="Search by joining month">
+                  <option value="">Month</option>
+                  <option value="1">Jan</option>
+                  <option value="2">Feb</option>
+                  <option value="3">Mar</option>
+                  <option value="4">Apr</option>
+                  <option value="5">May</option>
+                  <option value="6">Jun</option>
+                  <option value="7">Jul</option>
+                  <option value="8">Aug</option>
+                  <option value="9">Sep</option>
+                  <option value="10">Oct</option>
+                  <option value="11">Nov</option>
+                  <option value="12">Dec</option>
+                </select>
+                <select id="fees-balance-search-term" aria-label="Search by term">
+                  <option value="">Term</option>
+                  <option value="1">Term 1</option>
+                  <option value="2">Term 2</option>
+                  <option value="3">Term 3</option>
+                  <option value="4">Term 4</option>
+                </select>
+                <input id="fees-balance-search-year" type="number" min="1900" max="2100" step="1" placeholder="Year" aria-label="Search by joining year" />
+              </div>
+              <div class="form-actions compact-actions">
+                <button id="fees-balance-search-btn" type="button">Search</button>
+                <button id="fees-balance-reset-btn" type="button" class="secondary-btn">Reset</button>
+              </div>
+              <p id="fees-balance-search-status" class="fees-status">Search and view students with pending fees.</p>
+            </div>
+
+            <div id="fees-balance-results" class="fees-results-table-wrap">
+              <div class="fees-result-empty">Search to view pending fee records.</div>
+            </div>
+          </form>
+        </div>
+
+        <div class="fees-action-panel" data-fees-panel="complete-paid-fees">
+          <h3 class="fees-panel-title">Complete Paid Fees</h3>
+          <form id="fees-complete-search-form" class="fees-form">
+            <div class="fees-lookup-box">
+              <h4 class="fees-lookup-title">Search Student</h4>
+              <div class="compact-filter-grid">
+                <input id="fees-complete-search-id" type="text" placeholder="ID" aria-label="Search by student ID" />
+                <input id="fees-complete-search-name" type="text" placeholder="Name" aria-label="Search by student name" />
+                <select id="fees-complete-search-course" aria-label="Search by course">
+                  <option value="">Course</option>
+                </select>
+                <select id="fees-complete-search-month" aria-label="Search by joining month">
+                  <option value="">Month</option>
+                  <option value="1">Jan</option>
+                  <option value="2">Feb</option>
+                  <option value="3">Mar</option>
+                  <option value="4">Apr</option>
+                  <option value="5">May</option>
+                  <option value="6">Jun</option>
+                  <option value="7">Jul</option>
+                  <option value="8">Aug</option>
+                  <option value="9">Sep</option>
+                  <option value="10">Oct</option>
+                  <option value="11">Nov</option>
+                  <option value="12">Dec</option>
+                </select>
+                <select id="fees-complete-search-term" aria-label="Search by term">
+                  <option value="">Term</option>
+                  <option value="1">Term 1</option>
+                  <option value="2">Term 2</option>
+                  <option value="3">Term 3</option>
+                  <option value="4">Term 4</option>
+                </select>
+                <input id="fees-complete-search-year" type="number" min="1900" max="2100" step="1" placeholder="Year" aria-label="Search by joining year" />
+              </div>
+              <div class="form-actions compact-actions">
+                <button id="fees-complete-search-btn" type="button">Search</button>
+                <button id="fees-complete-reset-btn" type="button" class="secondary-btn">Reset</button>
+              </div>
+              <p id="fees-complete-search-status" class="fees-status">Search and view students with fully paid fees.</p>
+            </div>
+
+            <div id="fees-complete-results" class="fees-results-table-wrap">
+              <div class="fees-result-empty">Search to view fully paid records.</div>
+            </div>
+          </form>
+        </div>
+
+        <div class="fees-action-panel" data-fees-panel="all-pending-fees">
+          <h3 class="fees-panel-title">All Pending Fees</h3>
+          <form id="fees-pending-search-form" class="fees-form">
+            <div class="fees-lookup-box">
+              <h4 class="fees-lookup-title">Search Student</h4>
+              <div class="compact-filter-grid">
+                <input id="fees-pending-search-id" type="text" placeholder="ID" aria-label="Search by student ID" />
+                <input id="fees-pending-search-name" type="text" placeholder="Name" aria-label="Search by student name" />
+                <select id="fees-pending-search-course" aria-label="Search by course">
+                  <option value="">Course</option>
+                </select>
+                <select id="fees-pending-search-month" aria-label="Search by joining month">
+                  <option value="">Month</option>
+                  <option value="1">Jan</option>
+                  <option value="2">Feb</option>
+                  <option value="3">Mar</option>
+                  <option value="4">Apr</option>
+                  <option value="5">May</option>
+                  <option value="6">Jun</option>
+                  <option value="7">Jul</option>
+                  <option value="8">Aug</option>
+                  <option value="9">Sep</option>
+                  <option value="10">Oct</option>
+                  <option value="11">Nov</option>
+                  <option value="12">Dec</option>
+                </select>
+                <select id="fees-pending-search-term" aria-label="Search by term">
+                  <option value="">Term</option>
+                  <option value="1">Term 1</option>
+                  <option value="2">Term 2</option>
+                  <option value="3">Term 3</option>
+                  <option value="4">Term 4</option>
+                </select>
+                <input id="fees-pending-search-year" type="number" min="1900" max="2100" step="1" placeholder="Year" aria-label="Search by joining year" />
+              </div>
+              <div class="form-actions compact-actions">
+                <button id="fees-pending-search-btn" type="button">Search</button>
+                <button id="fees-pending-reset-btn" type="button" class="secondary-btn">Reset</button>
+              </div>
+              <p id="fees-pending-search-status" class="fees-status">Search and view all pending term fees.</p>
+            </div>
+
+            <div id="fees-pending-results" class="fees-results-table-wrap">
+              <div class="fees-result-empty">Search to view all pending fee terms.</div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="view" id="balance-fees">
+        <h2>Course Plans</h2>
+        <form id="course-plan-form" class="show-student-filters">
+          <input id="course-plan-id" type="hidden" />
+          <div class="compact-filter-grid">
+            <input id="course-plan-name" type="text" placeholder="Course Name" aria-label="Course name" />
+            <input id="course-plan-total" type="number" min="0" step="1" placeholder="Total Fees" aria-label="Total fees" />
+            <input id="course-plan-duration" type="text" placeholder="Duration (e.g. 6 months)" aria-label="Course duration" />
+          </div>
+          <div class="form-actions compact-actions">
+            <button id="course-plan-save-btn" type="submit">Save Course</button>
+            <button id="course-plan-clear-btn" type="button" class="secondary-btn">Clear</button>
+          </div>
+        </form>
+        <p id="course-plan-status" class="show-student-status">Create course plans here. Course Name, Total Fees, and Duration are used across the app.</p>
+        <div id="course-plan-results" class="show-student-results"></div>
+      </section>
+
+      <section class="view" id="certificate">
+        <h2>Certificate</h2>
+        <form id="certificate-filter-form" class="show-student-filters">
+          <div class="compact-filter-grid">
+            <input id="certificate-filter-id" type="text" placeholder="Student ID" aria-label="Student ID" />
+            <input id="certificate-filter-name" type="text" placeholder="Name" aria-label="Name" />
+            <select id="certificate-filter-course" aria-label="Course">
+              <option value="">Course</option>
+            </select>
+          </div>
+          <div class="form-actions compact-actions">
+            <button id="certificate-search-btn" type="submit">Search</button>
+            <button id="certificate-reset-btn" type="button" class="secondary-btn">Reset</button>
+          </div>
+        </form>
+        <p id="certificate-status" class="show-student-status">Load fully-paid students and generate/send certificates.</p>
+        <div id="certificate-results" class="show-student-results"></div>
+      </section>
+    </main>
+  </div>
+  <datalist id="course-options"></datalist>
+  <script src="/static/script.js?v=20260211-22"></script>
+</body>
+</html>
+
+
+
